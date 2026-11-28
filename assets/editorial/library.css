@@ -180,8 +180,9 @@
 .library-reader-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1rem; padding: 1.25rem 1rem; background: var(--library-maroon); color: var(--library-paper); }
 
 @media screen {
-  .book:has(~ .bhakti-reader-feedback) { padding-bottom: .5rem; }
-  .book:has(~ .bhakti-reader-feedback) > .page:last-child { margin-bottom: 0; }
+  body:has(.bhakti-reader-feedback) .book { padding-bottom: .5rem !important; margin-bottom: 0; }
+  body:has(.bhakti-reader-feedback) .book > .page:last-of-type { margin-bottom: 0 !important; }
+  body.bhakti-reference:has(.bhakti-reader-feedback) main { padding-bottom: .5rem !important; margin-bottom: 0; }
   .bhakti-reader-feedback { margin-top: .75rem !important; }
 }
 .library-reader-contact a { color: inherit; overflow-wrap: anywhere; }
