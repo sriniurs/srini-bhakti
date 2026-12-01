@@ -308,3 +308,14 @@
   body:has(.library-reader-head) :is(.book, .reference-copy, article) :is(p, li, .bubble, .plain, .key, .inner, .note, .mean, .steps div, .gloss div, .why) { font-size: 18px !important; line-height: 1.6 !important; }
   body:has(.library-reader-head) :is(.book, .reference-copy, article) table td { font-size: 16px !important; line-height: 1.55 !important; }
 }
+
+/* Compact entry spacing after the shared breadcrumb; leave inner pages intact. */
+@media screen {
+  body:has(.library-crumb) .library-crumb { margin-block-end: 8px; }
+  body:has(.library-crumb) .book { padding-top: 8px !important; }
+  body:has(.library-crumb) .book > .page.cover:first-child,
+  body:has(.library-crumb) .book > .cover:first-child { margin-top: 0 !important; }
+  body.bhakti-reference:has(.library-crumb) main { padding-top: 8px !important; }
+  body.bhakti-reference:has(.library-crumb) main > article:first-child { margin-top: 0 !important; }
+  body.bhakti-reference:has(.library-crumb) article > .cover:first-child { margin-top: 0 !important; }
+}
