@@ -72,6 +72,9 @@
 .library-paths :is(.library-theme-gods, .library-theme-srividya, .library-theme-scriptures) img,
 .library-collections :is(.library-theme-gods, .library-theme-srividya, .library-theme-scriptures, .library-theme-tulu) img { object-position: center 24%; }
 .library-paths a:hover h3, .library-collections a:hover h3 { text-decoration: underline; }
+@media (min-width: 1050px) {
+  .library-paths.library-featured-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .library-collections a { min-height: 154px; background: var(--panel); color: white; }
 .library-collections h3 { font-size: clamp(1.28rem, 2.2vw, 2rem); }
 .library-collections small { display: inline-block; padding: 0; margin-top: .4rem; color: #fff3d8; font-weight: 700; }
