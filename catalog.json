@@ -1131,6 +1131,18 @@
    "tile": "<li><a href=\"/scriptures/karma/\"><div class=\"tile-art\" style=\"background:#e8cda2\"></div><div class=\"tile-copy\"><strong class=\"label\">Illustrated guide</strong><h2>Karma</h2><p>Action and its results, rebirth and mokṣa in Hindu thought.</p><span class=\"read\">Read ↗</span></div></a></li>"
   },
   {
+   "path": "/scriptures/vedas-and-upanishads/",
+   "door": "scriptures",
+   "deities": [],
+   "tile": "<li><a href=\"/scriptures/vedas-and-upanishads/\"><div class=\"tile-art\"><img src=\"/assets/editorial/bhakti-library/painted-tile-eb21e2ff31f9d176.webp\" width=\"448\" height=\"252\" loading=\"lazy\" decoding=\"async\" alt=\"\"></div><div class=\"tile-copy\"><strong class=\"label\">Illustrated collection</strong><h2>Vedas and Upaniṣads</h2><p>The four Vedas, the principal Upaniṣads and illustrated readings of Īśa, Kena and Kaṭha.</p></div></a></li>"
+  },
+  {
+   "path": "/scriptures/vedas/",
+   "door": "scriptures",
+   "deities": [],
+   "tile": "<li><a href=\"/scriptures/vedas/\"><div class=\"tile-art\"><img src=\"/assets/editorial/bhakti-library/painted-tile-d4939640a97968b1.webp\" width=\"448\" height=\"252\" loading=\"lazy\" decoding=\"async\" alt=\"\"></div><div class=\"tile-copy\"><strong class=\"label\">Illustrated reading</strong><h2>The Vedas</h2><p>The four Vedas, their layers and how they are passed down.</p></div></a></li>"
+  },
+  {
    "path": "/scriptures/upanishads/",
    "door": "scriptures",
    "deities": [],

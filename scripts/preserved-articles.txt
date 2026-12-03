@@ -1,0 +1,10 @@
+scriptures/vedas/index.html
+scriptures/upanishads/index.html
+scriptures/upanishads/isha/index.html
+scriptures/upanishads/kena/index.html
+scriptures/upanishads/katha-1/index.html
+scriptures/upanishads/katha-2/index.html
+scriptures/upanishads/katha-3/index.html
+scriptures/upanishads/katha-4/index.html
+scriptures/upanishads/katha-5/index.html
+scriptures/upanishads/katha-6/index.html

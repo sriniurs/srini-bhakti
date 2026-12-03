@@ -24,8 +24,10 @@ COLLECTIONS = dict(zip(GROUPS, (
 )))
 THEMES = dict(zip(GROUPS, ("why", "gods", "hymns", "scriptures", "temples", "srividya", "festivals", "tulu")))
 ART = "/assets/editorial/bhakti-library/"
+VEDAS_COLLECTION = "/scriptures/vedas-and-upanishads/"
 PAINTINGS = {
     **{path: THEMES[group] for group, path in COLLECTIONS.items()},
+    VEDAS_COLLECTION: "vedas-and-upanishads-banner",
     "/festivals/kartika/": "kartika-banner",
     "/srividya/lalita-sahasranama/": "lalita-sahasranama",
     "/srividya/saundaryalahari/": "saundaryalahari",
@@ -210,7 +212,7 @@ def build_registry(home, pages):
             "path": route,
             "title": page["title"],
             "collections": memberships[route],
-            "kind": "collection" if route in COLLECTIONS.values() else "series" if route in series else "article",
+            "kind": "collection" if route in COLLECTIONS.values() or route == VEDAS_COLLECTION else "series" if route in series else "article",
             **({"chapters": series[route]} if route in series else {}),
         })
     return registry, series, memberships
@@ -397,7 +399,10 @@ def main():
     update(HOME, illustrate_cards(render_counts(home, counts), artwork, HOME_TILE), home)
     search = SEARCH.read_text(encoding="utf-8")
     update(SEARCH, render_search(registry, search), search)
+    preserved = set((ROOT / "scripts/preserved-articles.txt").read_text(encoding="utf-8").splitlines())
     for route, page in pages.items():
+        if page["file"].relative_to(ROOT).as_posix() in preserved:
+            continue
         base = page["base"]
         position = base.find("<!-- /sitenav:auto -->")
         if position >= 0:

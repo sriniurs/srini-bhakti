@@ -18,8 +18,10 @@ NOTE = """<!-- reader-feedback:start -->
 social = re.compile(r'<div\s+class=["\']follow["\'][^>]*>.*?</div>', re.I | re.S)
 existing = re.compile(re.escape(START) + r'.*?' + re.escape(END) + r'\n?', re.S)
 changed = count = 0
+preserved = set((ROOT / "scripts/preserved-articles.txt").read_text(encoding="utf-8").splitlines())
 for p in ROOT.rglob("index.html"):
-    if any(part.startswith(".") for part in p.relative_to(ROOT).parts):
+    path = p.relative_to(ROOT)
+    if path.as_posix() in preserved or any(part.startswith(".") for part in path.parts):
         continue
     s = p.read_text(encoding="utf-8")
     has_promo_nav = '<a href="https://srinipresents.com/">Srini Presents</a>' in s
