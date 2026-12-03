@@ -248,6 +248,8 @@ def build(entries, pages):
     # door pages
     for k in ('gods', 'scriptures'):
         body = ''
+        if k == 'scriptures':
+            body += shelf('Philosophy and foundations', '', tiles(e for e in by(k) if not e['deities'] and e['path'].startswith('/scriptures/') and e['path'] != '/scriptures/sampradayas/'), 'philosophy')
         for d, (name, _) in DEITIES.items():
             es = [e for e in by(k) if e['deities'] and e['deities'][0] == d and not e['path'].startswith('/saints/')
                   and not (k == 'gods' and e['path'] == '/srividya/')]
@@ -257,7 +259,6 @@ def build(entries, pages):
         if k == 'scriptures':
             body += shelf('Saints and teachers', '', tiles(e for e in by(k) if e['path'].startswith('/saints/')), 'saints')
             body += shelf('Traditions and lineages', '', tiles(e for e in by(k) if e['path'] == '/scriptures/sampradayas/'), 'traditions')
-            body += shelf('Philosophy and foundations', '', tiles(e for e in by(k) if not e['deities'] and e['path'].startswith('/scriptures/') and e['path'] != '/scriptures/sampradayas/'), 'philosophy')
         write_hub(DOOR_URL[k], body)
     write_hub('/temples-of-india/', ''.join(
         shelf(title, '', tiles(e for e in by('temples', group=group)
