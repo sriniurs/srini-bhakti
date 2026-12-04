@@ -39,6 +39,12 @@ PAINTINGS = {
     "/temples-of-india/sapta-puri/": "sapta-puri",
 }
 CARD_PAINTINGS = {
+    "/scriptures/upanishads/katha/": "painted-tile-350307956de53a35",
+    "/scriptures/upanishads/mundaka/": "painted-tile-bf4fe167ecf1a53a",
+    "/scriptures/upanishads/prasna/": "painted-tile-2d384b0d21a05ba3",
+    "/scriptures/upanishads/taittiriya/": "painted-tile-e43136415e2f5d05",
+    "/scriptures/upanishads/aitareya/": "painted-tile-62fca7a966e6013f",
+    "/scriptures/upanishads/chandogya/": "painted-tile-16bb7f07d770af3f",
     "/shiva/shiva-family-and-symbols/": "painted-tile-shiva-family",
     "/vishnu/dashavatara/": "painted-tile-dashavatara",
     "/devi/ashta-lakshmi/": "painted-tile-ashta-lakshmi",
