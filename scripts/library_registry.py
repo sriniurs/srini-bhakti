@@ -200,9 +200,17 @@ def build_registry(home, pages):
     for route, page in pages.items():
         if route in COLLECTIONS.values():
             continue
+        chapter_section = re.search(
+            r"<section\b[^>]*\bdata-library-chapter-list\b[^>]*>.*?</section>",
+            page["base"], re.S,
+        )
+        numbered_sibling = re.compile(re.escape(route.rstrip("/")) + r"-[1-9][0-9]*/")
         children = [
-            path for path in Destinations(page["base"]).paths
-            if path in pages and path != route and ancestors(path)[-1:] == [route]
+            path for path in Destinations(chapter_section[0] if chapter_section else page["base"]).paths
+            if path in pages and path != route and (
+                ancestors(path)[-1:] == [route]
+                or (chapter_section and numbered_sibling.fullmatch(path))
+            )
         ]
         if len(children) >= 2:
             series[route] = children
@@ -296,6 +304,10 @@ def footer(route, pages, series, memberships, artwork):
         sections.append(f'<section><h2>Published chapters</h2><p>{len(series[route])} available</p><ol>{children}</ol></section>')
     elif route not in series:
         parent = next((p for p in reversed(ancestors(route)) if route in series.get(p, ())), None)
+        if parent is None:
+            parent = next((p for p, works in series.items() if route in works), None)
+            if parent:
+                sections.append(link(parent, f"All parts of {pages[parent]['title']}"))
         if parent:
             works = series[parent]
             offset = works.index(route)
